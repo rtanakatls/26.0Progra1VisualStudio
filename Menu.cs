@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -66,13 +67,19 @@ namespace Progra1260
             {
                 if(enemy.IsAlive())
                 {
-                    player.TakeDamage(enemy.Damage);
-                    Console.WriteLine($"{enemy.Name} ataca a {player.Name} y le quita {enemy.Damage} de vida. Vida restante: {player.Life}");
-                    if(!player.IsAlive())
-                    {
-                        Console.WriteLine($"{player.Name} ha muerto");
-                    }
+                    TakeDamage(enemy,player);
                 }
+            }
+        }
+
+        private void TakeDamage(Character origin, Character target)
+        {
+
+            target.TakeDamage(origin.Damage);
+            Console.WriteLine($"{origin.Name} ataca a {target.Name} y le quita {origin.Damage} de vida. Vida restante: {target.Life}/{target.MaxLife}");
+            if (!target.IsAlive())
+            {
+                Console.WriteLine($"{target.Name} ha muerto");
             }
         }
 
@@ -135,13 +142,7 @@ namespace Progra1260
                 }
                 else
                 {
-                    Enemy enemy = enemies[index];
-                    enemy.TakeDamage(player.Damage);
-                    Console.WriteLine($"{player.Name} ataca a {enemy.Name} y le quita {player.Damage} de vida. Vida restante: {enemy.Life}/{enemy.MaxLife}");
-                    if(!enemy.IsAlive())
-                    {
-                        Console.WriteLine($"{enemy.Name} ha muerto");
-                    }
+                    TakeDamage(player, enemies[index]);
                     valid = true;
                 }
             }

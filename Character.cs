@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal class Character
+    public abstract class Character
     {
         protected string name;
         protected int life;
