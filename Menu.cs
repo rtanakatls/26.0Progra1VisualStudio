@@ -27,17 +27,17 @@ namespace Progra1260
             enemies.Add(new Enemy("Pepito", 30, 5));
             enemies.Add(new Enemy("Juancito", 50, 10));
             enemies.Add(new Enemy("Pablito", 100, 20));
-            Node node = new Node(enemies);
+            Node node = new Node("Nodo inicial",enemies);
             map.AddNode(node);
             enemies=new List<Enemy>();
             enemies.Add(new Enemy("Pedrito", 30, 5));
             enemies.Add(new Enemy("Ricardito", 50, 10));
-            node = new Node(enemies);
+            node = new Node("Nodo intermedio", enemies);
             map.AddNode(node);
 
             enemies = new List<Enemy>();
             enemies.Add(new Enemy("Dieguito", 30, 5));
-            node = new Node(enemies);
+            node = new Node("Nodo final",enemies);
             map.AddNode(node);
         }
 
@@ -48,6 +48,22 @@ namespace Progra1260
             while(currentNodeIndex < map.Nodes.Count)
             {
                 Node currentNode = map.Nodes[currentNodeIndex];
+                Console.WriteLine("Lista de nodos:");
+                foreach(Node node in map.Nodes)
+                {
+                    if (currentNode == node)
+                    {
+                        Console.Write($"[P]");
+                    }
+                    else
+                    {
+                        Console.Write($"[ ]");
+                    }
+                }
+
+                Console.WriteLine();
+                Console.WriteLine($"Has llegado a {currentNode.Name}");
+
                 Gameplay(currentNode);
                 currentNodeIndex++;
             }

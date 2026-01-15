@@ -8,12 +8,15 @@ namespace Progra1260
 {
     internal class Node
     {
+        private string name;
         private List<Enemy> enemies;
 
         public List<Enemy> Enemies { get { return enemies; } }
+        public string Name { get { return name; } }
 
-        public Node(List<Enemy> enemies)
+        public Node(string name, List<Enemy> enemies)
         {
+            this.name = name;
             this.enemies = enemies;
         }
     }

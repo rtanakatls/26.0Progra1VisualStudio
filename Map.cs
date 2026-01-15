@@ -8,6 +8,7 @@ namespace Progra1260
 {
     internal class Map
     {
+
         private List<Node> nodes;
 
         public List<Node> Nodes { get { return nodes; } }
