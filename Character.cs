@@ -12,11 +12,13 @@ namespace Progra1260
         protected int life;
         protected int maxLife;
         protected int damage;
+        protected List<Item> inventory = new List<Item>();
 
         public string Name { get { return name; } }
         public int Damage { get { return damage; } }
         public int Life { get { return life; } }
         public int MaxLife { get { return maxLife; } }
+        public List<Item> Inventory { get { return inventory; } }
 
         public Character(string name, int life, int damage)
         {
@@ -24,6 +26,7 @@ namespace Progra1260
             this.life = life;
             this.damage = damage;
             this.maxLife = life;
+            this.inventory= new List<Item>();
         }
 
         public void TakeDamage(int damage)

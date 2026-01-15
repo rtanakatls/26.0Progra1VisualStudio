@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal class Node
+    public class Node
     {
         private string name;
         private List<Enemy> enemies;

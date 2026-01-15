@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal class Enemy : Character
+    public class Enemy : Character
     {
         public Enemy(string name, int life, int damage) : base(name, life, damage)
         {

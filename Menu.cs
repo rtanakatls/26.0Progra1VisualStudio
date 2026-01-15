@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal class Menu
+    public class Menu
     {
         private Map map;
         private int currentNodeIndex;
@@ -122,6 +122,22 @@ namespace Progra1260
             if (!target.IsAlive())
             {
                 Console.WriteLine($"{target.Name} ha muerto");
+            }
+        }
+
+        private void CheckInventory()
+        {
+            foreach(Item item in player.Inventory)
+            {
+                switch(item)
+                {
+                    case Potion healthPotion:
+                        Console.WriteLine($"Poción de vida: Restaura {healthPotion.HealAmount} de vida");
+                        break;
+                    default:
+                        Console.WriteLine("Item desconocido");
+                        break;
+                }
             }
         }
 
