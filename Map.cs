@@ -6,8 +6,9 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal class Map
+    public class Map
     {
+
         private List<Node> nodes;
 
         public List<Node> Nodes { get { return nodes; } }

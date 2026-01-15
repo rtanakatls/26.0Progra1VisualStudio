@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal interface IDamageable
+    public interface IDamageable
     {
         void TakeDamage(int damage);
     }

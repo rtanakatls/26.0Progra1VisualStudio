@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    internal class Menu
+    public class Menu
     {
         private Map map;
         private int currentNodeIndex;
@@ -27,17 +27,17 @@ namespace Progra1260
             enemies.Add(new Enemy("Pepito", 30, 5));
             enemies.Add(new Enemy("Juancito", 50, 10));
             enemies.Add(new Enemy("Pablito", 100, 20));
-            Node node = new Node(enemies);
+            Node node = new Node("Nodo inicial",enemies);
             map.AddNode(node);
             enemies=new List<Enemy>();
             enemies.Add(new Enemy("Pedrito", 30, 5));
             enemies.Add(new Enemy("Ricardito", 50, 10));
-            node = new Node(enemies);
+            node = new Node("Nodo intermedio", enemies);
             map.AddNode(node);
 
             enemies = new List<Enemy>();
             enemies.Add(new Enemy("Dieguito", 30, 5));
-            node = new Node(enemies);
+            node = new Node("Nodo final",enemies);
             map.AddNode(node);
         }
 
@@ -48,6 +48,22 @@ namespace Progra1260
             while(currentNodeIndex < map.Nodes.Count)
             {
                 Node currentNode = map.Nodes[currentNodeIndex];
+                Console.WriteLine("Lista de nodos:");
+                foreach(Node node in map.Nodes)
+                {
+                    if (currentNode == node)
+                    {
+                        Console.Write($"[P]");
+                    }
+                    else
+                    {
+                        Console.Write($"[ ]");
+                    }
+                }
+
+                Console.WriteLine();
+                Console.WriteLine($"Has llegado a {currentNode.Name}");
+
                 Gameplay(currentNode);
                 currentNodeIndex++;
             }
@@ -106,6 +122,22 @@ namespace Progra1260
             if (!target.IsAlive())
             {
                 Console.WriteLine($"{target.Name} ha muerto");
+            }
+        }
+
+        private void CheckInventory()
+        {
+            foreach(Item item in player.Inventory)
+            {
+                switch(item)
+                {
+                    case Potion healthPotion:
+                        Console.WriteLine($"Poción de vida: Restaura {healthPotion.HealAmount} de vida");
+                        break;
+                    default:
+                        Console.WriteLine("Item desconocido");
+                        break;
+                }
             }
         }
 
