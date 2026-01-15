@@ -9,47 +9,74 @@ namespace Progra1260
 {
     internal class Menu
     {
-        private List<Enemy> enemies;
+        private Map map;
+        private int currentNodeIndex;
         private Player player;
 
         public void Execute()
         {
-            CreateEnemies();
+            CreateMap();
             CreatePlayer();
-            Gameplay();
+            MapProgression();
         }
 
-        private void CreateEnemies()
+        private void CreateMap()
         {
-            enemies = new List<Enemy>();
+            map = new Map();
+            List<Enemy> enemies = new List<Enemy>();
             enemies.Add(new Enemy("Pepito", 30, 5));
             enemies.Add(new Enemy("Juancito", 50, 10));
             enemies.Add(new Enemy("Pablito", 100, 20));
+            Node node = new Node(enemies);
+            map.AddNode(node);
+            enemies=new List<Enemy>();
+            enemies.Add(new Enemy("Pedrito", 30, 5));
+            enemies.Add(new Enemy("Ricardito", 50, 10));
+            node = new Node(enemies);
+            map.AddNode(node);
+
+            enemies = new List<Enemy>();
+            enemies.Add(new Enemy("Dieguito", 30, 5));
+            node = new Node(enemies);
+            map.AddNode(node);
         }
 
-        private void Gameplay()
-        {
 
-            while(CheckEnemiesAlive() && player.IsAlive())
+        private void MapProgression()
+        {
+            currentNodeIndex = 0;
+            while(currentNodeIndex < map.Nodes.Count)
             {
-                PlayerTurn();
-                if(CheckEnemiesAlive())
-                {
-                    EnemyTurn();
-                }
+                Node currentNode = map.Nodes[currentNodeIndex];
+                Gameplay(currentNode);
+                currentNodeIndex++;
             }
 
-            if(CheckEnemiesAlive())
+            if (player.IsAlive())
             {
-                Console.WriteLine("El jugador perdió");
+                Console.WriteLine("Ganaste el juego");
             }
             else
             {
-                Console.WriteLine("El jugador ganó");
+                Console.WriteLine("Perdiste el juego");
             }
         }
 
-        private bool CheckEnemiesAlive()
+        private void Gameplay(Node node)
+        {
+
+            while(CheckEnemiesAlive(node.Enemies) && player.IsAlive())
+            {
+                PlayerTurn(node.Enemies);
+                if(CheckEnemiesAlive(node.Enemies))
+                {
+                    EnemyTurn(node.Enemies);
+                }
+            }
+
+        }
+
+        private bool CheckEnemiesAlive(List<Enemy> enemies)
         {
             foreach(Enemy enemy in enemies)
             {
@@ -61,7 +88,7 @@ namespace Progra1260
             return false;
         }
 
-        private void EnemyTurn()
+        private void EnemyTurn(List<Enemy> enemies)
         {
             foreach(Enemy enemy in enemies)
             {
@@ -87,7 +114,7 @@ namespace Progra1260
             target.TakeDamage(damage);
         }
 
-        private void PlayerTurn()
+        private void PlayerTurn(List<Enemy> enemies)
         {
             bool valid = false;
             while (!valid)
@@ -102,7 +129,7 @@ namespace Progra1260
                 switch (input)
                 {
                     case "1":
-                        AttackEnemy();
+                        AttackEnemy(enemies);
                         valid = true;
                         break;
                     case "2":
@@ -116,7 +143,7 @@ namespace Progra1260
             }
         }
 
-        private void AttackEnemy()
+        private void AttackEnemy(List<Enemy> enemies)
         {
             bool valid= false;
             while(!valid)
