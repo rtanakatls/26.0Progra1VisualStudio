@@ -74,13 +74,17 @@ namespace Progra1260
 
         private void TakeDamage(Character origin, Character target)
         {
-
-            target.TakeDamage(origin.Damage);
+            Attack(target, origin.Damage);
             Console.WriteLine($"{origin.Name} ataca a {target.Name} y le quita {origin.Damage} de vida. Vida restante: {target.Life}/{target.MaxLife}");
             if (!target.IsAlive())
             {
                 Console.WriteLine($"{target.Name} ha muerto");
             }
+        }
+
+        private void Attack(IDamageable target, int damage)
+        {
+            target.TakeDamage(damage);
         }
 
         private void PlayerTurn()

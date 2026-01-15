@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Progra1260
 {
-    public abstract class Character
+    public abstract class Character: IDamageable
     {
         protected string name;
         protected int life;
@@ -39,5 +39,6 @@ namespace Progra1260
         {
             return life > 0;
         }
+
     }
 }
